@@ -8,8 +8,7 @@ Detect suspicious annotators and poisoned labels in your training data.
 
 ## Real-world results
 
-On held-out Snow TEMP (4,620 votes, 76 workers, 462 gold items), V2 found every planted colluder at all three injection rates. Original-worker FPR was 6.6–6.8%, down from 11.8–22.1% in V1 and above the 5% tuning cap. V2 detected 18.9–35.0% of careless workers and correctly typed 35.0–42.5% of poisoners. Run `annotrust scan annotations.csv --detector v2`. [Held-out results and RTE tuning](docs/REAL_VALIDATION.md#v2-and-held-out-validation)
-
+On final held-out Snow WSD (1,770 votes, 34 workers, 177 items), V3 achieved **59.58% macro recall** and **0.64% macro FPR** across 120 injection runs. It found **100%** of exact-copy colluders at each tested share and **70–85%** of 70%-copy colluders. V3 remains opt-in with `--detector v3` because it missed the recall promotion gate. [Full comparison and limitations](docs/REAL_VALIDATION.md#v3-two-stage-detector)
 
 ## The problem
 
@@ -150,7 +149,7 @@ Details and citations are in [docs/methods.md](docs/methods.md). The short versi
 ## Current limitations
 
 - Not audited. There has been no external security review and no evaluation on a vendor's production file.
-- Thresholds are heuristics in `ScanConfig`. The real-data evaluation covers two binary tasks.
+- Thresholds are heuristics in `ScanConfig`. The real-data evaluation covers two binary tasks and one three-class task.
 - Dawid-Skene assumes annotators are independent given the true class, and that a minority is wrong. A bloc that outvotes the honest annotators can become the consensus. The majority-panel row above is that failure.
 - Collusion that copies an already-correct annotator is not separable from ordinary agreement.
 - One annotator per item gives a consensus equal to that annotator. Agreement and flip checks are not informative. The report says so.
