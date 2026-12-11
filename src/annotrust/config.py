@@ -51,9 +51,17 @@ class ScanConfig:
     item_overturn_confidence: float = 0.60
     model_disagree_confidence: float = 0.85
     use_cleanlab: bool = False
+    detector: str = "v1"
+    v2_min_source: int = 4
+    v2_asymmetry: float = 0.75
+    v2_careless_accuracy: float = 0.45
 
     def validate(self) -> None:
         """Reject settings that would crash the fit or invert a comparison."""
+        if self.detector not in {"v1", "v2"}:
+            raise AnnotrustError("detector must be v1 or v2")
+        if self.v2_min_source < 1 or not 0 <= self.v2_asymmetry <= 1 or not 0 <= self.v2_careless_accuracy <= 1:
+            raise AnnotrustError("Invalid v2 worker thresholds")
         if self.max_iter < 1:
             raise AnnotrustError("max_iter must be at least 1")
         if self.smoothing < 0:

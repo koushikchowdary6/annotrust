@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +12,8 @@ from annotrust.behavior import Behavior, annotator_behavior
 from annotrust.cleanlab_compare import compare_item_scores
 from annotrust.collusion import score_pairs
 from annotrust.config import ScanConfig
-from annotrust.dawid_skene import fit_dawid_skene
+from annotrust.dawid_skene import _m_step, fit_dawid_skene
+from annotrust.detector_v2 import Evidence, classify, fit_groups
 from annotrust.items import score_items
 from annotrust.load import load_file, prepare, timestamps_usable
 from annotrust.poison import find_targeted_flips
@@ -56,13 +58,23 @@ def scan(
                 "so agreement, collusion, and flip checks are not informative."
             )
 
-    fitted = fit_dawid_skene(
-        prepared.label_index,
-        len(prepared.classes),
-        max_iter=settings.max_iter,
-        tol=settings.tol,
-        smoothing=settings.smoothing,
-    )
+    evidence = None
+    groups: tuple[tuple[str, ...], ...] = ()
+    if settings.detector == "v2":
+        fitted, pairs, evidence, groups = fit_groups(
+            prepared.label_index, prepared.annotator_ids, len(prepared.classes), settings
+        )
+        confusion, _ = _m_step(prepared.label_index, fitted.posterior, settings.smoothing)
+    else:
+        fitted = fit_dawid_skene(
+            prepared.label_index,
+            len(prepared.classes),
+            max_iter=settings.max_iter,
+            tol=settings.tol,
+            smoothing=settings.smoothing,
+        )
+        confusion = fitted.confusion
+        pairs = score_pairs(prepared.label_index, fitted.posterior.argmax(axis=1), prepared.annotator_ids, settings)
     map_labels = np.argmax(fitted.posterior, axis=1).astype(np.int64)
     timing = timestamps_usable(prepared.frame)
     if "timestamp" in prepared.frame.columns and not timing:
@@ -74,7 +86,6 @@ def scan(
         fast_seconds=settings.fast_seconds,
         min_timed_gaps=settings.min_timed_gaps,
     )
-    pairs = score_pairs(prepared.label_index, map_labels, prepared.annotator_ids, settings)
     cleanlab_scores = _cleanlab(prepared.model_probs, map_labels, settings, warnings)
     items = score_items(
         prepared.item_ids,
@@ -91,12 +102,13 @@ def scan(
         prepared.classes,
         prepared.label_index,
         map_labels,
-        fitted.confusion,
+        confusion,
         fitted.posterior,
         fitted.prior,
         behavior,
         pairs,
         settings,
+        evidence,
     )
     return ScanResult(
         version=__version__,
@@ -113,6 +125,7 @@ def scan(
         pairs=tuple(pairs),
         items=tuple(items),
         config=settings,
+        collusion_groups=groups,
     )
 
 
@@ -147,6 +160,7 @@ def _annotators(
     behavior_map: dict[str, Behavior],
     pair_reports: list[PairReport],
     config: ScanConfig,
+    evidence: list[Evidence] | None = None,
 ) -> list[AnnotatorReport]:
     reports: list[AnnotatorReport] = []
     for index, annotator_id in enumerate(annotator_ids):
@@ -165,6 +179,17 @@ def _annotators(
         if n_labels >= config.min_labels:
             flips = find_targeted_flips(confusion[index], source_counts, classes, config)
         flags: list[Flag] = []
+        if evidence is not None:
+            worker = evidence[index]
+            kind, candidate_flips = classify(worker, config)
+            flips = [
+                replace(flip, source=classes[int(flip.source)], target=classes[int(flip.target)])
+                for flip in candidate_flips
+            ]
+            if kind == "careless":
+                flags.append(
+                    Flag(kind="careless", severity="medium", summary=f"independent agreement {worker.agreement:.2f}")
+                )
         if flips:
             strong = any(flip.rate >= config.poison_high_rate for flip in flips)
             summary = "; ".join(
@@ -173,7 +198,7 @@ def _annotators(
                 for flip in flips
             )
             flags.append(Flag(kind="poisoning", severity="high" if strong else "medium", summary=summary))
-        else:
+        elif evidence is None:
             careless = _careless_flag(accuracy, n_labels, pattern.normalized_entropy, pattern.longest_streak, config)
             if careless is not None:
                 flags.append(careless)
@@ -192,7 +217,7 @@ def _annotators(
                     ),
                 )
             )
-        primary = _primary(flags, n_labels, config.min_labels)
+        primary = "colluding" if evidence is not None and collusion else _primary(flags, n_labels, config.min_labels)
         severity = highest_severity([flag.severity for flag in flags])
         matrix = tuple(tuple(float(value) for value in row) for row in confusion[index])
         reports.append(

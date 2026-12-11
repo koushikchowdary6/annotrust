@@ -63,6 +63,7 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Exit 1 when an annotator's severity is at or above this level. Items do not affect the exit code.",
     )
+    scan_parser.add_argument("--detector", choices=("v1", "v2"), default=ScanConfig.detector)
     scan_parser.add_argument("--min-labels", type=int, default=ScanConfig.min_labels)
     scan_parser.add_argument("--min-pair-overlap", type=int, default=ScanConfig.min_pair_overlap)
     scan_parser.add_argument("--poison-min-rate", type=float, default=ScanConfig.poison_min_rate)
@@ -100,6 +101,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _scan(args: argparse.Namespace) -> int:
     config = ScanConfig(
+        detector=args.detector,
         min_labels=args.min_labels,
         min_pair_overlap=args.min_pair_overlap,
         poison_min_rate=args.poison_min_rate,

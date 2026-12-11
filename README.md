@@ -8,7 +8,8 @@ Detect suspicious annotators and poisoned labels in your training data.
 
 ## Real-world results
 
-On Snow RTE (8,000 crowd labels, 164 workers, 800 gold items), Dawid–Skene reached 92.75% consensus accuracy and majority vote reached 91.88%. Estimated worker accuracy had Spearman ρ = 0.759 against gold. In attacks injected into the real panel, Annotrust flagged 97.8–98.9% of poisoners and missed every colluder. [Methods and full results](docs/REAL_VALIDATION.md)
+On held-out Snow TEMP (4,620 votes, 76 workers, 462 gold items), V2 found every planted colluder at all three injection rates. Original-worker FPR was 6.6–6.8%, down from 11.8–22.1% in V1 and above the 5% tuning cap. V2 detected 18.9–35.0% of careless workers and correctly typed 35.0–42.5% of poisoners. Run `annotrust scan annotations.csv --detector v2`. [Held-out results and RTE tuning](docs/REAL_VALIDATION.md#v2-and-held-out-validation)
+
 
 ## The problem
 
@@ -149,7 +150,7 @@ Details and citations are in [docs/methods.md](docs/methods.md). The short versi
 ## Current limitations
 
 - Not audited. There has been no external security review and no evaluation on a vendor's production file.
-- Thresholds are heuristics in `ScanConfig`. The real-data evaluation covers one binary task.
+- Thresholds are heuristics in `ScanConfig`. The real-data evaluation covers two binary tasks.
 - Dawid-Skene assumes annotators are independent given the true class, and that a minority is wrong. A bloc that outvotes the honest annotators can become the consensus. The majority-panel row above is that failure.
 - Collusion that copies an already-correct annotator is not separable from ordinary agreement.
 - One annotator per item gives a consensus equal to that annotator. Agreement and flip checks are not informative. The report says so.

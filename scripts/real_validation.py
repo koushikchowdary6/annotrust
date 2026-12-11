@@ -76,9 +76,9 @@ def score(workers, planted, flagged):
     }
 
 
-def summarize(rows, method):
+def summarize(rows, method, metrics=("precision", "recall", "fpr")):
     summary = {}
-    for metric in ("precision", "recall", "fpr"):
+    for metric in metrics:
         values = [row[method][metric] for row in rows if row[method][metric] is not None]
         summary[metric] = {
             "mean": mean(values) if values else None,

@@ -115,9 +115,13 @@ class PairReport:
     score: float
     flagged: bool
     severity: str | None
+    identical_rate: float | None = None
+    expected_joint_wrong: float | None = None
 
     def to_dict(self) -> dict[str, object]:
         return {
+            "identical_rate": _num(self.identical_rate),
+            "expected_joint_wrong": _num(self.expected_joint_wrong),
             "annotator_a": self.annotator_a,
             "annotator_b": self.annotator_b,
             "overlap": self.overlap,
@@ -192,6 +196,7 @@ class ScanResult:
     pairs: tuple[PairReport, ...]
     items: tuple[ItemReport, ...]
     config: ScanConfig
+    collusion_groups: tuple[tuple[str, ...], ...] = ()
 
     def severity_counts(self) -> dict[str, int]:
         """Count annotators by their worst flag. Items are not included."""
@@ -246,6 +251,7 @@ class ScanResult:
                 ],
             },
             "annotators": [annotator.to_dict() for annotator in self.annotators],
+            "collusion_groups": self.collusion_groups,
             "pairs": [pair.to_dict() for pair in self.pairs],
             "items": [item.to_dict() for item in self.items],
             "config": asdict(self.config),
