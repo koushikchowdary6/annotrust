@@ -6,13 +6,17 @@ Detect suspicious annotators and poisoned labels in your training data.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
+## Real-world results
+
+On Snow RTE (8,000 crowd labels, 164 workers, 800 gold items), Dawid–Skene reached 92.75% consensus accuracy and majority vote reached 91.88%. Estimated worker accuracy had Spearman ρ = 0.759 against gold. In attacks injected into the real panel, Annotrust flagged 97.8–98.9% of poisoners and missed every colluder. [Methods and full results](docs/REAL_VALIDATION.md)
+
 ## The problem
 
 Outsourced annotation is a supply chain for training data. The file that comes back is a table of `item_id`, `annotator_id`, and `label`. Some workers click without reading. Some copy each other. Some flip one class into another so a later model learns the wrong boundary. That last pattern is targeted label poisoning: the annotator is accurate everywhere except the class they were told to move.
 
 Annotrust reads that table offline and writes a report. It does not train a model and it does not call a vendor API.
 
-## Flagship demo
+## Synthetic demo
 
 Python 3.11 or newer. From a checkout:
 
@@ -138,16 +142,14 @@ Details and citations are in [docs/methods.md](docs/methods.md). The short versi
 - **Speed and streaks.** When timestamps vary, a low-severity flag if at least half of the gaps are under 2 seconds (at least 8 gaps). A long run of one label with low entropy is part of the careless flag when agreement with the consensus is also poor.
 - **Items.** Normalized posterior entropy, and a majority label that the EM overturns. A suspicion, not a proof.
 
-## Benchmark
+## Synthetic benchmark
 
-`python scripts/benchmark.py` rewrites [docs/benchmark.md](docs/benchmark.md) and `docs/benchmark.json`. Seeds 0-4, default panel, pooled counts. On the reference setting (poison rate 0.9, collude rate 0.95) precision and recall are 1.00 for careless, colluding, and poisoning (tp/fp/fn: careless 10/0/0, colluding 10/0/0, poisoning 5/0/0).
-
-The same run records misses. Poison rate 0.15: poisoning recall 0.00 (tp=0, fp=0, fn=5). Collude rate 0.25: colluding recall 0.00 (tp=0, fp=0, fn=10). A partner who copies a leader at accuracy 0.95: colluding recall 0.00. Five poisoners and two honest annotators on every item, flip rate 1.0: pooled poisoning precision 0.38, recall 0.20, and honest annotators are accused. Those rows are the measurement, not a slogan. Read the doc before treating a high-severity flag as a finding you would act on.
+[Simulator results](docs/benchmark.md) cover controlled attack patterns and can be regenerated with `python scripts/benchmark.py`.
 
 ## Current limitations
 
 - Not audited. There has been no external security review and no evaluation on a vendor's production file.
-- The benchmark is simulated annotators. Thresholds are heuristics in `ScanConfig`, not a fitted false-positive rate.
+- Thresholds are heuristics in `ScanConfig`. The real-data evaluation covers one binary task.
 - Dawid-Skene assumes annotators are independent given the true class, and that a minority is wrong. A bloc that outvotes the honest annotators can become the consensus. The majority-panel row above is that failure.
 - Collusion that copies an already-correct annotator is not separable from ordinary agreement.
 - One annotator per item gives a consensus equal to that annotator. Agreement and flip checks are not informative. The report says so.

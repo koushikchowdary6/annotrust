@@ -11,3 +11,4 @@ build/
 .venv/
 .demo-tmp/
 .DS_Store
+/data/rte/
