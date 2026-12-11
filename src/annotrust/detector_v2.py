@@ -54,19 +54,29 @@ def collapse(labels: Labels, groups: list[list[int]], classes: int) -> Labels:
 def fit_groups(
     labels: Labels, worker_ids: list[str], classes: int, config: ScanConfig
 ) -> tuple[DawidSkeneResult, list[PairReport], list[Evidence], tuple[tuple[str, ...], ...]]:
-    def fit(matrix: Labels) -> DawidSkeneResult:
-        return fit_dawid_skene(matrix, classes, max_iter=config.max_iter, tol=config.tol, smoothing=config.smoothing)
+    pairs = provisional_pairs(labels, worker_ids, classes, config)
+    return fit_pair_groups(labels, worker_ids, classes, config, pairs)
 
+
+def provisional_pairs(labels: Labels, worker_ids: list[str], classes: int, config: ScanConfig) -> list[PairReport]:
     # Exact copies get one provisional vote so a copied majority cannot vouch for itself.
     signatures: dict[bytes, list[int]] = defaultdict(list)
     for index, column in enumerate(labels.T):
         signatures[column.tobytes()].append(index)
     provisional = collapse(labels, list(signatures.values()), classes)
-    reference = fit(provisional).posterior.argmax(axis=1)
-    pairs, edges = copy_pairs(labels, reference, worker_ids, classes, config)
+    fitted = fit_dawid_skene(provisional, classes, max_iter=config.max_iter, tol=config.tol, smoothing=config.smoothing)
+    pairs, _ = copy_pairs(labels, fitted.posterior.argmax(axis=1), worker_ids, classes, config)
+    return pairs
+
+
+def fit_pair_groups(
+    labels: Labels, worker_ids: list[str], classes: int, config: ScanConfig, pairs: list[PairReport]
+) -> tuple[DawidSkeneResult, list[PairReport], list[Evidence], tuple[tuple[str, ...], ...]]:
+    indices = {worker: index for index, worker in enumerate(worker_ids)}
+    edges = [(indices[pair.annotator_a], indices[pair.annotator_b]) for pair in pairs if pair.flagged]
     groups = components(len(worker_ids), edges)
     matrix = collapse(labels, groups, classes)
-    fitted = fit(matrix)
+    fitted = fit_dawid_skene(matrix, classes, max_iter=config.max_iter, tol=config.tol, smoothing=config.smoothing)
     evidence: list[Evidence | None] = [None] * len(worker_ids)
     for column, group in enumerate(groups):
         votes = matrix[:, column]

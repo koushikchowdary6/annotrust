@@ -188,7 +188,10 @@ def main():
     else:
         result = json.loads(OUTPUT.read_text(encoding="utf-8"))
         config = ScanConfig(detector="v2")
-        if asdict(config) != result["calibration"]["selected"]["settings"]:
+        selected = result["calibration"]["selected"]["settings"]
+        if {key: value for key, value in asdict(config).items() if not key.startswith("v3_")} != {
+            key: value for key, value in selected.items() if not key.startswith("v3_")
+        }:
             raise ValueError("Freeze the RTE-selected configuration before measuring TEMP")
         crowd, gold = fetch_temp()
         result["TEMP"] = {

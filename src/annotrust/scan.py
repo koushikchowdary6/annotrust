@@ -13,7 +13,8 @@ from annotrust.cleanlab_compare import compare_item_scores
 from annotrust.collusion import score_pairs
 from annotrust.config import ScanConfig
 from annotrust.dawid_skene import _m_step, fit_dawid_skene
-from annotrust.detector_v2 import Evidence, classify, fit_groups
+from annotrust.detector_v2 import Evidence, classify, fit_groups, fit_pair_groups, provisional_pairs
+from annotrust.detector_v3 import WorkerSignals, collect_signals, screen_worker, select_pairs
 from annotrust.items import score_items
 from annotrust.load import load_file, prepare, timestamps_usable
 from annotrust.poison import find_targeted_flips
@@ -59,8 +60,17 @@ def scan(
             )
 
     evidence = None
+    signals = None
     groups: tuple[tuple[str, ...], ...] = ()
-    if settings.detector == "v2":
+    if settings.detector == "v3":
+        labels, ids, classes = prepared.label_index, prepared.annotator_ids, prepared.classes
+        candidates = provisional_pairs(labels, ids, len(classes), settings)
+        fitted, pairs, independent, groups = fit_pair_groups(
+            labels, ids, len(classes), settings, select_pairs(candidates, settings)
+        )
+        confusion, _ = _m_step(labels, fitted.posterior, settings.smoothing)
+        signals = collect_signals(labels, classes, fitted, independent, settings, confusion)
+    elif settings.detector == "v2":
         fitted, pairs, evidence, groups = fit_groups(
             prepared.label_index, prepared.annotator_ids, len(prepared.classes), settings
         )
@@ -109,6 +119,7 @@ def scan(
         pairs,
         settings,
         evidence,
+        signals,
     )
     return ScanResult(
         version=__version__,
@@ -161,6 +172,7 @@ def _annotators(
     pair_reports: list[PairReport],
     config: ScanConfig,
     evidence: list[Evidence] | None = None,
+    signals: list[WorkerSignals] | None = None,
 ) -> list[AnnotatorReport]:
     reports: list[AnnotatorReport] = []
     for index, annotator_id in enumerate(annotator_ids):
@@ -176,10 +188,19 @@ def _annotators(
         ds_accuracy = float(np.dot(prior, np.diag(confusion[index])))
         pattern = behavior_map[annotator_id]
         flips = []
-        if n_labels >= config.min_labels:
+        if signals is None and evidence is None and n_labels >= config.min_labels:
             flips = find_targeted_flips(confusion[index], source_counts, classes, config)
         flags: list[Flag] = []
-        if evidence is not None:
+        if signals is not None:
+            candidate = signals[index]
+            kind = screen_worker(candidate, config)
+            if kind == "poisoning":
+                flips = list(candidate.directional)
+            elif kind:
+                flags.append(
+                    Flag(kind, "medium", f"agreement={candidate.agreement:.2f}, flip={candidate.flip_rate:.2f}")
+                )
+        elif evidence is not None:
             worker = evidence[index]
             kind, candidate_flips = classify(worker, config)
             flips = [
@@ -198,7 +219,7 @@ def _annotators(
                 for flip in flips
             )
             flags.append(Flag(kind="poisoning", severity="high" if strong else "medium", summary=summary))
-        elif evidence is None:
+        elif evidence is None and signals is None:
             careless = _careless_flag(accuracy, n_labels, pattern.normalized_entropy, pattern.longest_streak, config)
             if careless is not None:
                 flags.append(careless)
@@ -217,7 +238,11 @@ def _annotators(
                     ),
                 )
             )
-        primary = "colluding" if evidence is not None and collusion else _primary(flags, n_labels, config.min_labels)
+        primary = (
+            "colluding"
+            if (evidence is not None or signals is not None) and collusion
+            else _primary(flags, n_labels, config.min_labels)
+        )
         severity = highest_severity([flag.severity for flag in flags])
         matrix = tuple(tuple(float(value) for value in row) for row in confusion[index])
         reports.append(

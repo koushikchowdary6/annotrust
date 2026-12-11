@@ -55,11 +55,19 @@ class ScanConfig:
     v2_min_source: int = 4
     v2_asymmetry: float = 0.75
     v2_careless_accuracy: float = 0.45
+    v3_kappa: float = 0.55
+    v3_excess: float = 0.10
+    v3_joint_wrong: int = 5
+    v3_careless_accuracy: float = 0.45
+    v3_poison_rate: float = 1.0
 
     def validate(self) -> None:
         """Reject settings that would crash the fit or invert a comparison."""
-        if self.detector not in {"v1", "v2"}:
-            raise AnnotrustError("detector must be v1 or v2")
+        if self.detector not in {"v1", "v2", "v3"}:
+            raise AnnotrustError("detector must be v1, v2, or v3")
+        v3_rates = (self.v3_kappa, self.v3_excess, self.v3_careless_accuracy, self.v3_poison_rate)
+        if self.v3_joint_wrong < 1 or any(not 0 <= value <= 1 for value in v3_rates):
+            raise AnnotrustError("Invalid v3 thresholds")
         if self.v2_min_source < 1 or not 0 <= self.v2_asymmetry <= 1 or not 0 <= self.v2_careless_accuracy <= 1:
             raise AnnotrustError("Invalid v2 worker thresholds")
         if self.max_iter < 1:
