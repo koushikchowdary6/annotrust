@@ -21,7 +21,7 @@ from annotrust.poison import find_targeted_flips
 from annotrust.results import AnnotatorReport, Flag, PairReport, ScanResult, highest_severity
 from annotrust.version import __version__
 
-_KIND_RANK = {"poisoning": 4, "colluding": 3, "careless": 2, "fast": 1}
+_KIND_RANK = {"poisoning": 4, "colluding": 3, "careless": 2, "fast": 1, "suspect": 0}
 
 
 def scan(

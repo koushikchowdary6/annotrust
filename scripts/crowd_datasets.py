@@ -1,4 +1,5 @@
 """Reproduce the worker panels from pinned, licensed crowd releases."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -10,8 +11,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 20261216
 SOURCES = {
-    "cifar": ("https://raw.githubusercontent.com/jcpeterson/cifar-10h/389f22d9d300ec71a4c44735d46f550c94b957ab/data/cifar10h-raw.zip", "cifar.zip", "4b0283f9b2ae72a616eeb4a2a38474cc2a238eb041bfb8df5ead3a8a47f35aa3"),
-    "netease": ("https://raw.githubusercontent.com/fuxiAIlab/NetEaseCrowd-Dataset/2c3d461d8cfac70623da86110282876f6555121c/data/NetEaseCrowd_part_1.csv", "netease.csv", "6522bf2194e014ba5c33df7101457efdb47d516cffde8f0b6fc98e200c5cd5a6"),
+    "cifar": (
+        "https://raw.githubusercontent.com/jcpeterson/cifar-10h/389f22d9d300ec71a4c44735d46f550c94b957ab/data/cifar10h-raw.zip",
+        "cifar.zip",
+        "4b0283f9b2ae72a616eeb4a2a38474cc2a238eb041bfb8df5ead3a8a47f35aa3",
+    ),
+    "netease": (
+        "https://raw.githubusercontent.com/fuxiAIlab/NetEaseCrowd-Dataset/2c3d461d8cfac70623da86110282876f6555121c/data/NetEaseCrowd_part_1.csv",
+        "netease.csv",
+        "6522bf2194e014ba5c33df7101457efdb47d516cffde8f0b6fc98e200c5cd5a6",
+    ),
 }
 
 

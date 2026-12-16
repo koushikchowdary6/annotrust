@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Worker-disjoint validation on CIFAR-10H and NetEaseCrowd, CROWDLAB scores and a calibrated V3 peer-evidence score.
+
 ## 0.1.0 - 2026-11-18
 
 Initial release.

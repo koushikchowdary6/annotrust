@@ -12,3 +12,6 @@ build/
 .demo-tmp/
 .DS_Store
 /data/rte/
+/data/cifar.zip
+/data/netease.csv
+/data/*.log
