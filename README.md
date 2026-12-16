@@ -8,6 +8,8 @@ Detect suspicious annotators and poisoned labels in your training data.
 
 ## Real-world results
 
+On worker-disjoint CIFAR-10H and NetEaseCrowd panels and the previously evaluated Snow WSD panel, new V3 achieved macro recall of 0.08388888888888887 and FPR of 0.006579520697167755. It caught one fifth of NetEase partial copiers and missed every injected CIFAR-10H worker. V1 led on recall. CROWDLAB led on WSD AUROC. [Full results, baselines and intervals](docs/evaluation.md#final-comparison)
+
 On final held-out Snow WSD (1,770 votes, 34 workers, 177 items), V3 achieved **59.58% macro recall** and **0.64% macro FPR** across 120 injection runs. It found **100%** of exact-copy colluders at each tested share and **70–85%** of 70%-copy colluders. V3 remains opt-in with `--detector v3` because it missed the recall promotion gate. [Full comparison and limitations](docs/REAL_VALIDATION.md#v3-two-stage-detector)
 
 ## The problem
