@@ -20,6 +20,7 @@ from annotrust.load import load_file, prepare, timestamps_usable
 from annotrust.poison import find_targeted_flips
 from annotrust.results import AnnotatorReport, Flag, PairReport, ScanResult, highest_severity
 from annotrust.version import __version__
+from annotrust.worker_quality import decisions, worker_risks
 
 _KIND_RANK = {"poisoning": 4, "colluding": 3, "careless": 2, "fast": 1, "suspect": 0}
 
@@ -62,7 +63,7 @@ def scan(
     evidence = None
     signals = None
     groups: tuple[tuple[str, ...], ...] = ()
-    if settings.detector == "v3":
+    if settings.detector in {"v3", "v3-next"}:
         labels, ids, classes = prepared.label_index, prepared.annotator_ids, prepared.classes
         candidates = provisional_pairs(labels, ids, len(classes), settings)
         fitted, pairs, independent, groups = fit_pair_groups(
@@ -121,6 +122,22 @@ def scan(
         evidence,
         signals,
     )
+    if settings.detector == "v3-next":
+        risks = worker_risks(
+            prepared.frame,
+            {w.annotator_id for w in annotators if w.primary in {"careless", "colluding", "poisoning", "suspect"}},
+        )
+        labels_out = decisions(prepared.frame, risks, settings.operating_point)
+        updated = []
+        for worker in annotators:
+            kind = labels_out[worker.annotator_id]
+            flags = (
+                ()
+                if kind in {"insufficient", "honest"}
+                else (Flag(kind, "medium", f"Worker risk score {risks[worker.annotator_id][0]}"),)
+            )
+            updated.append(replace(worker, primary=kind, flags=flags, severity="medium" if flags else None))
+        annotators = updated
     return ScanResult(
         version=__version__,
         source=origin,

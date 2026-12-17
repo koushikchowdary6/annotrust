@@ -66,3 +66,17 @@ def worker_risks(frame: pd.DataFrame, original_flags: set[str]) -> dict[str, tup
                 score += 1
             result[worker] = (score, kind)
     return result
+
+
+OPERATING_POINTS = {1: 9.264164496386345, 2: 7.326506142863156, 5: 4.407088428745033}
+
+
+def decisions(frame: pd.DataFrame, risks: dict[str, tuple[float, str]], operating_point: int = 2) -> dict[str, str]:
+    """Apply the calibrated score threshold to workers with shared evidence."""
+    cutoff = OPERATING_POINTS[operating_point]
+    shared = frame.groupby("item_id").annotator_id.transform("nunique") > 1
+    overlaps = shared.groupby(frame.annotator_id).sum()
+    return {
+        worker: ("insufficient" if overlaps[worker] < 4 else kind if score > cutoff else "honest")
+        for worker, (score, kind) in risks.items()
+    }

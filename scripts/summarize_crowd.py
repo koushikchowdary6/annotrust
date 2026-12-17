@@ -8,9 +8,9 @@ from scripts.evaluate_crowd import ATTACKS, METHODS, RESULTS
 METRICS = ("recall", "fpr", "precision", "auroc", "exact_type")
 
 
-def summary(rows):
+def summary(rows, methods=METHODS):
     summaries = {}
-    for method in METHODS:
+    for method in methods:
         values = {}
         for metric in METRICS:
             by_seed = {}

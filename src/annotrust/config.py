@@ -52,6 +52,7 @@ class ScanConfig:
     model_disagree_confidence: float = 0.85
     use_cleanlab: bool = False
     detector: str = "v1"
+    operating_point: int = 2
     v2_min_source: int = 4
     v2_asymmetry: float = 0.75
     v2_careless_accuracy: float = 0.45
@@ -63,8 +64,10 @@ class ScanConfig:
 
     def validate(self) -> None:
         """Reject settings that would crash the fit or invert a comparison."""
-        if self.detector not in {"v1", "v2", "v3"}:
-            raise AnnotrustError("detector must be v1, v2, or v3")
+        if self.detector not in {"v1", "v2", "v3", "v3-next"}:
+            raise AnnotrustError("detector must be v1, v2, v3, or v3-next")
+        if self.operating_point not in {1, 2, 5}:
+            raise AnnotrustError("Choose a 1, 2 or 5 percent operating point")
         v3_rates = (self.v3_kappa, self.v3_excess, self.v3_careless_accuracy, self.v3_poison_rate)
         if self.v3_joint_wrong < 1 or any(not 0 <= value <= 1 for value in v3_rates):
             raise AnnotrustError("Invalid v3 thresholds")

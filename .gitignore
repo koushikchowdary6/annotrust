@@ -18,3 +18,4 @@ build/
 
 /benchmarks/results/*-progress.jsonl
 /benchmarks/results/test-*-crowd.json
+/data/hatexplain.json
