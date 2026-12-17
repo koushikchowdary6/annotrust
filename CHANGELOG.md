@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added worker flag operating points for 1%, 2%, and 5% development FPR budgets and measured transfer to HateXplain.
+
 ### Added
 
 - Worker-disjoint validation on CIFAR-10H and NetEaseCrowd, CROWDLAB scores and a calibrated V3 peer-evidence score.

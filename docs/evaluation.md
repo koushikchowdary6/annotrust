@@ -192,3 +192,27 @@ V1 had the highest recall. New V3 gained recall over old V3 on NetEase partial c
 | V3 old | 0.225 [0.15, 0.3] | 0.0058823529411764705 [0.0, 0.01764705882352941] | 0.95 [0.85, 1.0] | 0.6095588235294118 [0.575, 0.6441176470588236] | 0.0 [0.0, 0.0] |
 | V3 new | 0.25 [0.1, 0.4] | 0.0058823529411764705 [0.0, 0.01764705882352941] | 0.76 [0.36, 1.0] | 0.8977941176470589 [0.870220588235294, 0.9426470588235294] | 0.25 [0.1, 0.4] |
 | CROWDLAB | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.9941176470588233 [0.9860294117647058, 0.9992647058823529] | — |
+
+## Worker operating points and the HateXplain holdout
+
+On the six attacked CIFAR-10H development panels, original workers labeled a median of 25 items and shared 18 with peers. Injected workers labeled a median of 23 and shared 23. No worker on these panels had fewer than four shared items.
+Median risk was 0.0032769001542393853 for original workers and 0.27199077896398244 for injected workers. The highest injected score was 5.607421986653362, below the previously frozen cutoff of 9.264164496386345. Score overlap and the cutoff explain the misses here. [Per-worker counts](../benchmarks/results/cifar-dev-overlap.json)
+
+| Dev FPR budget | Achieved macro FPR | Macro recall | Cutoff |
+|---:|---:|---:|---:|
+| 1% | 0.008333333333333333 | 0.027777777777777787 | 9.264164496386345 |
+| 2% | 0.019444444444444445 | 0.038888888888888896 | 7.326506142863156 |
+| 5% | 0.04583333333333334 | 0.07777777777777779 | 4.407088428745033 |
+
+The 2% point is the default for V3 next. Calibration used the previous CIFAR and NetEase development scores, equal dataset/attack/seed weights, and all original workers as negatives. The four-shared-item rule prevents interpreting lack of evidence as a clean result. Workers with insufficient evidence stay in the metric denominators.
+
+HateXplain worker assignments were frozen at `7769068` before calibration. Seed 20261216 selects up to 1200 items with a strict majority from the original three votes and at least one test-worker label. This majority supplies the attack generator’s reference and includes crowd votes. It is not independent expert gold. The prior five-seed protocol adds workers at 20% share for each of three attacks. The loader verifies the pinned SHA-256 and reads annotation metadata. [Mathew et al. source](https://github.com/hate-alert/HateXplain/tree/01d742279dac941981f53806154481c0e15ee686) · [Authors’ dataset card, CC BY 4.0](https://huggingface.co/datasets/Hate-speech-CNERG/hatexplain)
+
+| HateXplain attacked macro | Recall [95% CI] | FPR [95% CI] | Precision [95% CI] | AUROC [95% CI] |
+|---|---|---|---|---|
+| v1 | 0.03768115942028986 [0.017391304347826087, 0.057971014492753624] | 0.10989010989010987 [0.10329670329670329, 0.11648351648351647] | 0.07688626188626188 [0.04132349132349132, 0.11244903244903245] | 0.46389552476509 [0.45155279503105594, 0.47623825449912405] |
+| v3_new | 0.005797101449275362 [0.0, 0.011594202898550725] | 0.0014652014652014654 [0.0, 0.002930402930402931] | 0.06666666666666667 [0.0, 0.13333333333333333] | 0.5451982799808887 [0.4752667622232839, 0.6161968466316292] |
+| v3_next | 0.005797101449275362 [0.0, 0.011594202898550725] | 0.010256410256410258 [0.006593406593406593, 0.01391941391941392] | 0.04444444444444444 [0.0, 0.08888888888888888] | 0.5451982799808887 [0.4752667622232839, 0.6161968466316292] |
+| crowdlab | 0.017391304347826087 [0.005797101449275362, 0.03188405797101449] | 0.03076923076923077 [0.02783882783882784, 0.033699633699633705] | 0.1888888888888889 [0.05, 0.35] | 0.3973949540453484 [0.3778470055420541, 0.4169429025486428] |
+
+Intervals resample seed-level estimates over 10000 paired replicates. V3 next matched the previous recall while producing more false positives. V1 had the highest recall. CROWDLAB exceeded both V3 methods on recall. Its AUROC excludes undefined worker scores and its decision metrics count them as unflagged. The first invocation stopped on undefined scores. The completed comparison used the frozen configuration after the metrics handler was corrected. [Clean and per-attack measurements](../benchmarks/results/hatexplain.json)
