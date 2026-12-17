@@ -70,17 +70,23 @@ def main():
         truth = [w in planted for w in ids]
         np.random.seed(seed)
         cl = crowd_scores(frame).reindex(ids)
+        available = cl.notna().to_numpy()
+        alert = cl.to_numpy() > settings["crowdlab"]
+        # Missing quality means no alert. Keep all workers in recall and FPR.
+        baseline = metrics(truth, alert, alert)
+        baseline["auroc"] = metrics(np.asarray(truth)[available], alert[available], cl[available])["auroc"]
         result = dict(
             v1=detector(frame, ScanConfig(detector="v1"), planted, attack),
             v3_new=metrics(truth, values > settings["risk_cutoff"], values),
             v3_next=metrics(truth, [actions[w] not in {"honest", "insufficient"} for w in ids], values),
-            crowdlab=metrics(truth, cl > settings["crowdlab"], cl),
+            crowdlab=baseline,
         )
         rows.append(
             dict(
                 attack=attack,
                 seed=seed,
                 workers=len(ids),
+                crowdlab_unscored=int((~available).sum()),
                 insufficient=sum(v == "insufficient" for v in actions.values()),
                 results=result,
             )
