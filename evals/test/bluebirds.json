@@ -97,7 +97,7 @@
       "labels": "8b1b28e4b869b19bb03beac476c7073149cef784f9524ebe17380a1292a6126c"
     },
     "code": {
-      "src/annotrust/gold.py": "cd15e5bcfd6d93809a260737a47ec4d4ac25eb965dba38ef3d442f68f12078a9",
+      "src/annotrust/gold.py": "210fa93d7cb22d59414ddf8b2b0a72d4b65c2de58a4622a8b2965d0d67934b1b",
       "src/annotrust/worker_quality.py": "5638bcc33ee4b44cc29313f3d4103ad8969d60b1769a98724e9fecd847415b54",
       "scripts/attacks_v3.py": "88c0846975dd0ac243844c18191663e986a65d2eab41447032f4e8b0a6795327",
       "scripts/evaluate_crowd.py": "cb391ff7fedbec166818ad3633ed4d15d0108bae8047e7c3af6760cde812aedd",
@@ -107,5 +107,5 @@
   },
   "workers_sha256": "e4b6a4ad93845cc8f66836b099f7d0decd172bcc35118569bc4d245705a7333e",
   "gold_sha256": "487375d047a9fb777717f10c356dccfa9bb02cfeadd0820b7feec750f479d2b4",
-  "config_sha256": "45831ea43ebf61b85095105276350698241d244242cad262c1bb947f3364d29a"
+  "config_sha256": "e017d0263119bc42da825910e6d35f3420be6e89f17915f8fdf2f4e1c858db54"
 }
