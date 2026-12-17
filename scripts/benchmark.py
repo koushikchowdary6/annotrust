@@ -1,4 +1,4 @@
-"""Measure detection on the simulator and write docs/benchmark.md.
+"""Measure detection on the simulator and write docs/simulation-benchmark.md.
 
 The markdown and JSON in docs/ are this script's output. Re-run it instead of
 editing the tables.
@@ -52,7 +52,7 @@ def main() -> None:
     # Frozen dataclass has no __dict__ values we want to hand-maintain. Store fields.
     payload["config"] = _config_dict()
     out_json = ROOT / "docs" / "benchmark.json"
-    out_md = ROOT / "docs" / "benchmark.md"
+    out_md = ROOT / "docs" / "simulation-benchmark.md"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     out_md.write_text(render_markdown(payload, poison_sweep, collude_sweep), encoding="utf-8")

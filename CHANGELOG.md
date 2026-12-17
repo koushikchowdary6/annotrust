@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added opt-in dataset-specific gold calibration with worker confidence indicators and published the sealed Bluebirds comparison. The default 2% FPR target was missed on both development and Bluebirds.
+
 - Added worker flag operating points for 1%, 2%, and 5% development FPR budgets and measured transfer to HateXplain.
 
 ### Added

@@ -8,6 +8,8 @@ Detect suspicious annotators and poisoned labels in your training data.
 
 ## Real-world results
 
+On the sealed Bluebirds test, gold calibration at the 2% FPR target achieved recall 0.64 and FPR 0.6066666666666667. The clean panel supplied just two reference workers. [Real-data benchmark, operating points and limitations](docs/benchmark.md)
+
 On the new HateXplain worker holdout, V3 next matched the previous macro recall of 0.005797101449275362. FPR increased from 0.0014652014652014654 to 0.010256410256410258. [Operating points and confidence intervals](docs/evaluation.md#worker-operating-points-and-the-hatexplain-holdout)
 
 On worker-disjoint CIFAR-10H and NetEaseCrowd panels and the previously evaluated Snow WSD panel, new V3 achieved macro recall of 0.08388888888888887 and FPR of 0.006579520697167755. It caught one fifth of NetEase partial copiers and missed every injected CIFAR-10H worker. V1 led on recall. CROWDLAB led on WSD AUROC. [Full results, baselines and intervals](docs/evaluation.md#final-comparison)
@@ -148,7 +150,7 @@ Details and citations are in [docs/methods.md](docs/methods.md). The short versi
 
 ## Synthetic benchmark
 
-[Simulator results](docs/benchmark.md) cover controlled attack patterns and can be regenerated with `python scripts/benchmark.py`.
+[Simulator results](docs/simulation-benchmark.md) cover controlled attack patterns and can be regenerated with `python scripts/benchmark.py`.
 
 ## Current limitations
 
@@ -166,7 +168,7 @@ Details and citations are in [docs/methods.md](docs/methods.md). The short versi
 ```text
 src/annotrust/          scan, simulate, Dawid-Skene, kappa, reports, importers
 tests/                   pytest, coverage gate at 90%
-scripts/benchmark.py     writes docs/benchmark.md
+scripts/benchmark.py     writes docs/simulation-benchmark.md
 docs/methods.md          formulas and citations
 docs/engineering-decisions.md
 .github/workflows/ci.yml Python 3.11, 3.12, 3.13

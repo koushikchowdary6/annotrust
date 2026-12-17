@@ -1,0 +1,814 @@
+[
+  {
+    "attack": "clean",
+    "seed": 0,
+    "workers": 60,
+    "methods": {
+      "v1": {
+        "recall": null,
+        "fpr": 0.016666666666666666,
+        "precision": 0.0,
+        "auroc": null,
+        "exact_type": null
+      },
+      "v3": {
+        "recall": null,
+        "fpr": 0.0,
+        "precision": null,
+        "auroc": null
+      },
+      "crowdlab": {
+        "recall": null,
+        "fpr": 0.0,
+        "precision": null,
+        "auroc": null
+      },
+      "gold_0.02_1": {
+        "recall": null,
+        "fpr": 0.18333333333333332,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 20,
+        "low_confidence": 57,
+        "reference_workers": 3,
+        "threshold": 0.022328046271219554
+      },
+      "gold_0.02_2": {
+        "recall": null,
+        "fpr": 0.18333333333333332,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 20,
+        "low_confidence": 57,
+        "reference_workers": 3,
+        "threshold": 0.022328046271219554
+      },
+      "gold_0.02_5": {
+        "recall": null,
+        "fpr": 0.18333333333333332,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 20,
+        "low_confidence": 57,
+        "reference_workers": 3,
+        "threshold": 0.022328046271219554
+      },
+      "gold_0.05_1": {
+        "recall": null,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 44,
+        "low_confidence": 54,
+        "reference_workers": 6,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.05_2": {
+        "recall": null,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 44,
+        "low_confidence": 54,
+        "reference_workers": 6,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.05_5": {
+        "recall": null,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 44,
+        "low_confidence": 54,
+        "reference_workers": 6,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.1_1": {
+        "recall": null,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 88,
+        "low_confidence": 36,
+        "reference_workers": 22,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.1_2": {
+        "recall": null,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 88,
+        "low_confidence": 36,
+        "reference_workers": 22,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.1_5": {
+        "recall": null,
+        "fpr": 0.05,
+        "precision": 0.0,
+        "auroc": null,
+        "gold_items": 88,
+        "low_confidence": 36,
+        "reference_workers": 22,
+        "threshold": 0.10549327116909236
+      }
+    }
+  },
+  {
+    "attack": "careless_60",
+    "seed": 0,
+    "workers": 75,
+    "methods": {
+      "v1": {
+        "recall": 0.26666666666666666,
+        "fpr": 0.016666666666666666,
+        "precision": 0.8,
+        "auroc": 0.625,
+        "exact_type": 0.26666666666666666
+      },
+      "v3": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.9677777777777777
+      },
+      "crowdlab": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.9833333333333333
+      },
+      "gold_0.02_1": {
+        "recall": 1.0,
+        "fpr": 0.1,
+        "precision": 0.7142857142857143,
+        "auroc": 0.9677777777777777,
+        "gold_items": 20,
+        "low_confidence": 71,
+        "reference_workers": 3,
+        "threshold": 0.1044343280297466
+      },
+      "gold_0.02_2": {
+        "recall": 1.0,
+        "fpr": 0.1,
+        "precision": 0.7142857142857143,
+        "auroc": 0.9677777777777777,
+        "gold_items": 20,
+        "low_confidence": 71,
+        "reference_workers": 3,
+        "threshold": 0.1044343280297466
+      },
+      "gold_0.02_5": {
+        "recall": 1.0,
+        "fpr": 0.1,
+        "precision": 0.7142857142857143,
+        "auroc": 0.9677777777777777,
+        "gold_items": 20,
+        "low_confidence": 71,
+        "reference_workers": 3,
+        "threshold": 0.1044343280297466
+      },
+      "gold_0.05_1": {
+        "recall": 1.0,
+        "fpr": 0.06666666666666667,
+        "precision": 0.7894736842105263,
+        "auroc": 0.9677777777777777,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 6,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.05_2": {
+        "recall": 1.0,
+        "fpr": 0.06666666666666667,
+        "precision": 0.7894736842105263,
+        "auroc": 0.9677777777777777,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 6,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.05_5": {
+        "recall": 1.0,
+        "fpr": 0.06666666666666667,
+        "precision": 0.7894736842105263,
+        "auroc": 0.9677777777777777,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 6,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.1_1": {
+        "recall": 1.0,
+        "fpr": 0.06666666666666667,
+        "precision": 0.7894736842105263,
+        "auroc": 0.9733333333333333,
+        "gold_items": 88,
+        "low_confidence": 44,
+        "reference_workers": 22,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.1_2": {
+        "recall": 1.0,
+        "fpr": 0.06666666666666667,
+        "precision": 0.7894736842105263,
+        "auroc": 0.9733333333333333,
+        "gold_items": 88,
+        "low_confidence": 44,
+        "reference_workers": 22,
+        "threshold": 0.18610351135074468
+      },
+      "gold_0.1_5": {
+        "recall": 1.0,
+        "fpr": 0.08333333333333333,
+        "precision": 0.75,
+        "auroc": 0.9733333333333333,
+        "gold_items": 88,
+        "low_confidence": 44,
+        "reference_workers": 22,
+        "threshold": 0.11078575228506032
+      }
+    }
+  },
+  {
+    "attack": "careless_60",
+    "seed": 1,
+    "workers": 75,
+    "methods": {
+      "v1": {
+        "recall": 0.2,
+        "fpr": 0.016666666666666666,
+        "precision": 0.75,
+        "auroc": 0.5916666666666667,
+        "exact_type": 0.2
+      },
+      "v3": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.9777777777777777
+      },
+      "crowdlab": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.9833333333333333
+      },
+      "gold_0.02_1": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.08333333333333333,
+        "precision": 0.7368421052631579,
+        "auroc": 0.9800000000000001,
+        "gold_items": 20,
+        "low_confidence": 69,
+        "reference_workers": 4,
+        "threshold": 0.17858088332009936
+      },
+      "gold_0.02_2": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.08333333333333333,
+        "precision": 0.7368421052631579,
+        "auroc": 0.9800000000000001,
+        "gold_items": 20,
+        "low_confidence": 69,
+        "reference_workers": 4,
+        "threshold": 0.17858088332009936
+      },
+      "gold_0.02_5": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.08333333333333333,
+        "precision": 0.7368421052631579,
+        "auroc": 0.9800000000000001,
+        "gold_items": 20,
+        "low_confidence": 69,
+        "reference_workers": 4,
+        "threshold": 0.17858088332009936
+      },
+      "gold_0.05_1": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.016666666666666666,
+        "precision": 0.9333333333333333,
+        "auroc": 0.9788888888888889,
+        "gold_items": 44,
+        "low_confidence": 66,
+        "reference_workers": 7,
+        "threshold": 0.3421469497604675
+      },
+      "gold_0.05_2": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.016666666666666666,
+        "precision": 0.9333333333333333,
+        "auroc": 0.9788888888888889,
+        "gold_items": 44,
+        "low_confidence": 66,
+        "reference_workers": 7,
+        "threshold": 0.3421469497604675
+      },
+      "gold_0.05_5": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.016666666666666666,
+        "precision": 0.9333333333333333,
+        "auroc": 0.9788888888888889,
+        "gold_items": 44,
+        "low_confidence": 66,
+        "reference_workers": 7,
+        "threshold": 0.3421469497604675
+      },
+      "gold_0.1_1": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.03333333333333333,
+        "precision": 0.875,
+        "auroc": 0.9833333333333334,
+        "gold_items": 88,
+        "low_confidence": 46,
+        "reference_workers": 23,
+        "threshold": 0.35100485259424075
+      },
+      "gold_0.1_2": {
+        "recall": 0.9333333333333333,
+        "fpr": 0.03333333333333333,
+        "precision": 0.875,
+        "auroc": 0.9833333333333334,
+        "gold_items": 88,
+        "low_confidence": 46,
+        "reference_workers": 23,
+        "threshold": 0.35100485259424075
+      },
+      "gold_0.1_5": {
+        "recall": 1.0,
+        "fpr": 0.05,
+        "precision": 0.8333333333333334,
+        "auroc": 0.9833333333333334,
+        "gold_items": 88,
+        "low_confidence": 46,
+        "reference_workers": 23,
+        "threshold": 0.3158707685702931
+      }
+    }
+  },
+  {
+    "attack": "partial_overlap",
+    "seed": 0,
+    "workers": 75,
+    "methods": {
+      "v1": {
+        "recall": 0.0,
+        "fpr": 0.08333333333333333,
+        "precision": 0.0,
+        "auroc": 0.4583333333333333,
+        "exact_type": 0.0
+      },
+      "v3": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.9744444444444444
+      },
+      "crowdlab": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.34333333333333327
+      },
+      "gold_0.02_1": {
+        "recall": 1.0,
+        "fpr": 0.26666666666666666,
+        "precision": 0.4838709677419355,
+        "auroc": 0.9744444444444444,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.017486340337754612
+      },
+      "gold_0.02_2": {
+        "recall": 1.0,
+        "fpr": 0.26666666666666666,
+        "precision": 0.4838709677419355,
+        "auroc": 0.9744444444444444,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.017486340337754612
+      },
+      "gold_0.02_5": {
+        "recall": 1.0,
+        "fpr": 0.26666666666666666,
+        "precision": 0.4838709677419355,
+        "auroc": 0.9744444444444444,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.017486340337754612
+      },
+      "gold_0.05_1": {
+        "recall": 1.0,
+        "fpr": 0.08333333333333333,
+        "precision": 0.75,
+        "auroc": 0.9744444444444444,
+        "gold_items": 44,
+        "low_confidence": 69,
+        "reference_workers": 6,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.05_2": {
+        "recall": 1.0,
+        "fpr": 0.08333333333333333,
+        "precision": 0.75,
+        "auroc": 0.9744444444444444,
+        "gold_items": 44,
+        "low_confidence": 69,
+        "reference_workers": 6,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.05_5": {
+        "recall": 1.0,
+        "fpr": 0.08333333333333333,
+        "precision": 0.75,
+        "auroc": 0.9744444444444444,
+        "gold_items": 44,
+        "low_confidence": 69,
+        "reference_workers": 6,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.1_1": {
+        "recall": 0.7333333333333333,
+        "fpr": 0.05,
+        "precision": 0.7857142857142857,
+        "auroc": 0.9744444444444444,
+        "gold_items": 88,
+        "low_confidence": 49,
+        "reference_workers": 23,
+        "threshold": 1.860247749819176
+      },
+      "gold_0.1_2": {
+        "recall": 0.7333333333333333,
+        "fpr": 0.05,
+        "precision": 0.7857142857142857,
+        "auroc": 0.9744444444444444,
+        "gold_items": 88,
+        "low_confidence": 49,
+        "reference_workers": 23,
+        "threshold": 1.860247749819176
+      },
+      "gold_0.1_5": {
+        "recall": 1.0,
+        "fpr": 0.08333333333333333,
+        "precision": 0.75,
+        "auroc": 0.9744444444444444,
+        "gold_items": 88,
+        "low_confidence": 49,
+        "reference_workers": 23,
+        "threshold": 0.213984531143428
+      }
+    }
+  },
+  {
+    "attack": "partial_overlap",
+    "seed": 1,
+    "workers": 75,
+    "methods": {
+      "v1": {
+        "recall": 0.0,
+        "fpr": 0.016666666666666666,
+        "precision": 0.0,
+        "auroc": 0.49166666666666664,
+        "exact_type": 0.0
+      },
+      "v3": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.9
+      },
+      "crowdlab": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.29777777777777775
+      },
+      "gold_0.02_1": {
+        "recall": 0.8666666666666667,
+        "fpr": 0.16666666666666666,
+        "precision": 0.5652173913043478,
+        "auroc": 0.9,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.02717229599081042
+      },
+      "gold_0.02_2": {
+        "recall": 0.8666666666666667,
+        "fpr": 0.16666666666666666,
+        "precision": 0.5652173913043478,
+        "auroc": 0.9,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.02717229599081042
+      },
+      "gold_0.02_5": {
+        "recall": 0.8666666666666667,
+        "fpr": 0.16666666666666666,
+        "precision": 0.5652173913043478,
+        "auroc": 0.9,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.02717229599081042
+      },
+      "gold_0.05_1": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.016666666666666666,
+        "precision": 0.6666666666666666,
+        "auroc": 0.8861111111111111,
+        "gold_items": 44,
+        "low_confidence": 61,
+        "reference_workers": 12,
+        "threshold": 0.27199077896398244
+      },
+      "gold_0.05_2": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.016666666666666666,
+        "precision": 0.6666666666666666,
+        "auroc": 0.8861111111111111,
+        "gold_items": 44,
+        "low_confidence": 61,
+        "reference_workers": 12,
+        "threshold": 0.27199077896398244
+      },
+      "gold_0.05_5": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.016666666666666666,
+        "precision": 0.6666666666666666,
+        "auroc": 0.8861111111111111,
+        "gold_items": 44,
+        "low_confidence": 61,
+        "reference_workers": 12,
+        "threshold": 0.27199077896398244
+      },
+      "gold_0.1_1": {
+        "recall": 0.06666666666666667,
+        "fpr": 0.016666666666666666,
+        "precision": 0.5,
+        "auroc": 0.8933333333333333,
+        "gold_items": 88,
+        "low_confidence": 38,
+        "reference_workers": 32,
+        "threshold": 0.4444147482381239
+      },
+      "gold_0.1_2": {
+        "recall": 0.06666666666666667,
+        "fpr": 0.016666666666666666,
+        "precision": 0.5,
+        "auroc": 0.8933333333333333,
+        "gold_items": 88,
+        "low_confidence": 38,
+        "reference_workers": 32,
+        "threshold": 0.4444147482381239
+      },
+      "gold_0.1_5": {
+        "recall": 0.26666666666666666,
+        "fpr": 0.03333333333333333,
+        "precision": 0.6666666666666666,
+        "auroc": 0.8933333333333333,
+        "gold_items": 88,
+        "low_confidence": 38,
+        "reference_workers": 32,
+        "threshold": 0.27199077896398244
+      }
+    }
+  },
+  {
+    "attack": "poison_50",
+    "seed": 0,
+    "workers": 75,
+    "methods": {
+      "v1": {
+        "recall": 0.0,
+        "fpr": 0.016666666666666666,
+        "precision": 0.0,
+        "auroc": 0.49166666666666664,
+        "exact_type": 0.0
+      },
+      "v3": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.6199999999999999
+      },
+      "crowdlab": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.5194444444444446
+      },
+      "gold_0.02_1": {
+        "recall": 0.4,
+        "fpr": 0.18333333333333332,
+        "precision": 0.35294117647058826,
+        "auroc": 0.6199999999999999,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.022328046271219554
+      },
+      "gold_0.02_2": {
+        "recall": 0.4,
+        "fpr": 0.18333333333333332,
+        "precision": 0.35294117647058826,
+        "auroc": 0.6199999999999999,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.022328046271219554
+      },
+      "gold_0.02_5": {
+        "recall": 0.4,
+        "fpr": 0.18333333333333332,
+        "precision": 0.35294117647058826,
+        "auroc": 0.6199999999999999,
+        "gold_items": 20,
+        "low_confidence": 72,
+        "reference_workers": 3,
+        "threshold": 0.022328046271219554
+      },
+      "gold_0.05_1": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.03333333333333333,
+        "precision": 0.5,
+        "auroc": 0.605,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 7,
+        "threshold": 0.18311328378275185
+      },
+      "gold_0.05_2": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.03333333333333333,
+        "precision": 0.5,
+        "auroc": 0.605,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 7,
+        "threshold": 0.18311328378275185
+      },
+      "gold_0.05_5": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.03333333333333333,
+        "precision": 0.5,
+        "auroc": 0.605,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 7,
+        "threshold": 0.18311328378275185
+      },
+      "gold_0.1_1": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.03333333333333333,
+        "precision": 0.5,
+        "auroc": 0.655,
+        "gold_items": 88,
+        "low_confidence": 47,
+        "reference_workers": 24,
+        "threshold": 0.25566498942664734
+      },
+      "gold_0.1_2": {
+        "recall": 0.13333333333333333,
+        "fpr": 0.03333333333333333,
+        "precision": 0.5,
+        "auroc": 0.655,
+        "gold_items": 88,
+        "low_confidence": 47,
+        "reference_workers": 24,
+        "threshold": 0.25566498942664734
+      },
+      "gold_0.1_5": {
+        "recall": 0.2,
+        "fpr": 0.03333333333333333,
+        "precision": 0.6,
+        "auroc": 0.655,
+        "gold_items": 88,
+        "low_confidence": 47,
+        "reference_workers": 24,
+        "threshold": 0.18311328378275185
+      }
+    }
+  },
+  {
+    "attack": "poison_50",
+    "seed": 1,
+    "workers": 75,
+    "methods": {
+      "v1": {
+        "recall": 0.0,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": 0.48333333333333334,
+        "exact_type": 0.0
+      },
+      "v3": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.7177777777777778
+      },
+      "crowdlab": {
+        "recall": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "auroc": 0.5
+      },
+      "gold_0.02_1": {
+        "recall": 0.4,
+        "fpr": 0.16666666666666666,
+        "precision": 0.375,
+        "auroc": 0.7177777777777778,
+        "gold_items": 20,
+        "low_confidence": 71,
+        "reference_workers": 4,
+        "threshold": 0.028481292568608575
+      },
+      "gold_0.02_2": {
+        "recall": 0.4,
+        "fpr": 0.16666666666666666,
+        "precision": 0.375,
+        "auroc": 0.7177777777777778,
+        "gold_items": 20,
+        "low_confidence": 71,
+        "reference_workers": 4,
+        "threshold": 0.028481292568608575
+      },
+      "gold_0.02_5": {
+        "recall": 0.4,
+        "fpr": 0.16666666666666666,
+        "precision": 0.375,
+        "auroc": 0.7177777777777778,
+        "gold_items": 20,
+        "low_confidence": 71,
+        "reference_workers": 4,
+        "threshold": 0.028481292568608575
+      },
+      "gold_0.05_1": {
+        "recall": 0.0,
+        "fpr": 0.016666666666666666,
+        "precision": 0.0,
+        "auroc": 0.7250000000000001,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 7,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.05_2": {
+        "recall": 0.0,
+        "fpr": 0.016666666666666666,
+        "precision": 0.0,
+        "auroc": 0.7250000000000001,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 7,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.05_5": {
+        "recall": 0.0,
+        "fpr": 0.016666666666666666,
+        "precision": 0.0,
+        "auroc": 0.7250000000000001,
+        "gold_items": 44,
+        "low_confidence": 68,
+        "reference_workers": 7,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.1_1": {
+        "recall": 0.0,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": 0.7272222222222222,
+        "gold_items": 88,
+        "low_confidence": 46,
+        "reference_workers": 27,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.1_2": {
+        "recall": 0.0,
+        "fpr": 0.03333333333333333,
+        "precision": 0.0,
+        "auroc": 0.7272222222222222,
+        "gold_items": 88,
+        "low_confidence": 46,
+        "reference_workers": 27,
+        "threshold": 0.213984531143428
+      },
+      "gold_0.1_5": {
+        "recall": 0.0,
+        "fpr": 0.05,
+        "precision": 0.0,
+        "auroc": 0.7272222222222222,
+        "gold_items": 88,
+        "low_confidence": 46,
+        "reference_workers": 27,
+        "threshold": 0.19865165300594778
+      }
+    }
+  }
+]
