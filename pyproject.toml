@@ -44,6 +44,7 @@ dependencies = [
 cleanlab = ["cleanlab>=2.6"]
 dev = [
   "cleanlab==2.9.0",
+  "PyYAML>=6,<7",
   "mypy>=1.11",
   "pytest>=8",
   "pytest-cov>=5",

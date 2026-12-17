@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -26,6 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "scan":
             return _scan(args)
+        if args.command == "calibrate":
+            return _calibrate(args)
         return _simulate(args)
     except AnnotrustError as exc:
         print(f"annotrust: {exc}", file=sys.stderr)
@@ -75,6 +78,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Compare item scores with cleanlab when model_prob_<class> columns exist. Requires the optional extra.",
     )
 
+    gold_parser = commands.add_parser("calibrate", help="Score workers with known item labels and local V3 risk")
+    gold_parser.add_argument("path", help="Annotation CSV with item_id, annotator_id and label")
+    gold_parser.add_argument("gold", help="CSV with item_id and label")
+    gold_parser.add_argument("--target-fpr", type=int, choices=(1, 2, 5), default=2)
+    gold_parser.add_argument("--gold-fraction", type=float, default=0.05)
     simulate_parser = commands.add_parser("simulate", help="Generate a dataset with planted annotators")
     simulate_parser.add_argument("-o", "--out", required=True, help="CSV or JSONL path for the annotations")
     simulate_parser.add_argument("--truth", help="Write the planted ground truth JSON here")
@@ -179,3 +187,37 @@ def _class_names(value: str | None) -> list[str] | None:
     if len(names) < 2:
         raise AnnotrustError("--class-names needs at least two comma-separated names")
     return names
+
+
+def _calibrate(args: argparse.Namespace) -> int:
+    import json
+
+    import pandas as pd
+
+    from annotrust.gold import calibrate, select_items
+    from annotrust.worker_quality import worker_risks
+
+    try:
+        frame = pd.read_csv(args.path, dtype=str)
+        truth = pd.read_csv(args.gold, dtype=str).set_index("item_id", verify_integrity=True)["label"]
+        if (
+            frame[["item_id", "annotator_id", "label"]].isna().any().any()
+            or frame.duplicated(["item_id", "annotator_id"]).any()
+        ):
+            raise ValueError("Missing or duplicate worker annotations")
+        if not set(truth.index) <= set(frame.item_id) or truth.empty:
+            raise ValueError("Supply gold labels for observed items")
+        n = max(20, math.ceil(frame.item_id.nunique() * args.gold_fraction))
+        if not 0 < args.gold_fraction <= 1:
+            raise ValueError("Gold fraction must be in (0,1]")
+        ids = select_items(truth.index, 1)[:n]
+        result = scan(frame, ScanConfig(detector="v3"))
+        flags = {
+            w.annotator_id for w in result.annotators if w.primary in {"careless", "colluding", "poisoning", "suspect"}
+        }
+        print(
+            json.dumps(calibrate(frame, truth.loc[ids], worker_risks(frame, flags), args.target_fpr), allow_nan=False)
+        )
+    except (ValueError, KeyError, OSError) as exc:
+        raise AnnotrustError(str(exc)) from exc
+    return 0

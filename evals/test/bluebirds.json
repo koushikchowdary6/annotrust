@@ -1,0 +1,111 @@
+{
+  "workers": {
+    "dev": [
+      "1742",
+      "1764",
+      "39",
+      "1730",
+      "1738",
+      "1765",
+      "1726",
+      "896",
+      "866",
+      "335",
+      "1756",
+      "1734",
+      "1759",
+      "1766",
+      "175",
+      "1750",
+      "1740",
+      "1731",
+      "1725"
+    ],
+    "test": [
+      "1727",
+      "97",
+      "1721",
+      "1755",
+      "1023",
+      "1724",
+      "1005",
+      "1757",
+      "1760",
+      "1733",
+      "885",
+      "1737",
+      "1763",
+      "1758",
+      "1743",
+      "1722",
+      "1741",
+      "1761",
+      "1723",
+      "1762"
+    ]
+  },
+  "gold": {
+    "36952": "0",
+    "36678": "0",
+    "36666": "0",
+    "11692": "1",
+    "36673": "0",
+    "36936": "0",
+    "11661": "1",
+    "36627": "0",
+    "36942": "0",
+    "11617": "1",
+    "11658": "1",
+    "11657": "1",
+    "36622": "0",
+    "36644": "0",
+    "11579": "1",
+    "14988": "0",
+    "11575": "1",
+    "36683": "0",
+    "11693": "1",
+    "11577": "1"
+  },
+  "config": {
+    "seed": 20261217,
+    "min_gold": 20,
+    "fraction": 0.05,
+    "reference_accuracy": 0.8,
+    "min_answers": 3,
+    "targets": [
+      1,
+      2,
+      5
+    ],
+    "default": 2,
+    "attack_share": 0.2,
+    "attacks": [
+      "careless_60",
+      "partial_overlap",
+      "poison_50"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "source": "https://raw.githubusercontent.com/welinder/cubam/fe5ba700f1adbb489c69af311558d64370d73d36/demo/bluebirds",
+    "files": {
+      "gt": "c9eb769c845ca99495a07b5c28c4290c78436fd8eac65c0747736c4ef8126340",
+      "labels": "8b1b28e4b869b19bb03beac476c7073149cef784f9524ebe17380a1292a6126c"
+    },
+    "code": {
+      "src/annotrust/gold.py": "cd15e5bcfd6d93809a260737a47ec4d4ac25eb965dba38ef3d442f68f12078a9",
+      "src/annotrust/worker_quality.py": "5638bcc33ee4b44cc29313f3d4103ad8969d60b1769a98724e9fecd847415b54",
+      "scripts/attacks_v3.py": "88c0846975dd0ac243844c18191663e986a65d2eab41447032f4e8b0a6795327",
+      "scripts/evaluate_crowd.py": "cb391ff7fedbec166818ad3633ed4d15d0108bae8047e7c3af6760cde812aedd",
+      "scripts/gold_benchmark.py": "1732b33cbe18c1a2bce29a6301797631abd5888de56d8b34c84347dcf38da069",
+      "evals/dev/calibration.json": "064605ebbbed13ae883ffb749b3885bf6cf26af01abc6ede1e8abeb52862b526"
+    }
+  },
+  "workers_sha256": "e4b6a4ad93845cc8f66836b099f7d0decd172bcc35118569bc4d245705a7333e",
+  "gold_sha256": "487375d047a9fb777717f10c356dccfa9bb02cfeadd0820b7feec750f479d2b4",
+  "config_sha256": "45831ea43ebf61b85095105276350698241d244242cad262c1bb947f3364d29a"
+}
